@@ -1,4 +1,4 @@
-module github.com/libdns/template
+module github.com/xendri/libdns-ipp
 
 go 1.18
 
