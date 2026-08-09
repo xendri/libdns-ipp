@@ -67,6 +67,8 @@ func (p *Provider) changeRecords(ctx context.Context, zone string, records []lib
 		p.client = &http.Client{Timeout: 15 * time.Second}
 	}
 
+	zone = strings.TrimSuffix(zone, ".")
+
 	completed := make([]libdns.Record, 0, len(records))
 	for i, record := range records {
 		if record == nil {
