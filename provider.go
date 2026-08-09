@@ -83,7 +83,7 @@ func (p *Provider) changeRecords(ctx context.Context, zone string, records []lib
 		}
 
 		fqdn := libdns.AbsoluteName(txtRecord.Name, zone)
-		body, err := buildPayload(fqdn, txtRecord.Text)
+		body, err := buildPayload(zone, fqdn, txtRecord.Text)
 		if err != nil {
 			return completed, fmt.Errorf("build payload for %s: %w", fqdn, err)
 		}
@@ -95,11 +95,16 @@ func (p *Provider) changeRecords(ctx context.Context, zone string, records []lib
 	return completed, nil
 }
 
-func buildPayload(fqdn, value string) ([]byte, error) {
+func buildPayload(domain, recordName, value string) ([]byte, error) {
 	return json.Marshal(struct {
 		Domain string `json:"domain"`
+		Key    string `json:"key"`
 		Value  string `json:"value"`
-	}{Domain: fqdn, Value: value})
+	}{
+		Domain: domain,
+		Key:    recordName,
+		Value:  value,
+	})
 }
 
 func (p *Provider) post(ctx context.Context, action string, body []byte) error {
