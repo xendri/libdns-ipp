@@ -1,0 +1,10 @@
+[tools]
+go = "1.27"
+
+[tasks.test]
+description = "Unit tests (offline)"
+run = "go test ./..."
+
+[tasks.integration]
+description = "Create/remove TXT records via the real API (needs IPP_API_TOKEN, IPP_TEST_ZONE)"
+run = "go test -run TestIntegration -v -count=1 -timeout 15m ./..."
